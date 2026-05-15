@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
+import type { CreationAttributes } from 'sequelize';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
@@ -12,7 +13,7 @@ export class UsersRepository {
   ) {}
 
   async create(data: CreateUserDto) {
-    return this.userModel.create(data as any);
+    return this.userModel.create(data as CreationAttributes<User>);
   }
 
   async findAll() {

@@ -1,5 +1,6 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
+import type { CreationAttributes } from 'sequelize';
 import { Order } from './entities/order.entity';
 import { OrderItem } from './entities/order-item.entity';
 import { Product } from 'src/products/entities/product.entity';
@@ -49,14 +50,14 @@ export class OrdersService {
       user_id: userId,
       total_amount: total,
       status: 'pending',
-    } as any);
+    } as CreationAttributes<Order>);
 
     // 3. Create order items
     for (const item of itemsWithPrice) {
       await this.orderItemModel.create({
         order_id: order.id,
         ...item,
-      } as any);
+      } as CreationAttributes<OrderItem>);
     }
 
     return order;

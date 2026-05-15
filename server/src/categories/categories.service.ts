@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
+import type { CreationAttributes } from 'sequelize';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
 import { Category } from './entities/category.entity';
@@ -12,7 +13,7 @@ export class CategoriesService {
   ) {}
 
   async create(dto: CreateCategoryDto) {
-    return this.categoryModel.create(dto as any);
+    return this.categoryModel.create(dto as CreationAttributes<Category>);
   }
 
   async findAll() {

@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
+import type { CreationAttributes } from 'sequelize';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { Product } from './entities/product.entity';
@@ -12,7 +13,7 @@ export class ProductsService {
   ) {}
 
   async create(dto: CreateProductDto) {
-    return this.productModel.create(dto as any);
+    return this.productModel.create(dto as CreationAttributes<Product>);
   }
 
   async findAll() {

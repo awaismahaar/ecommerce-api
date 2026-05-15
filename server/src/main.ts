@@ -9,7 +9,6 @@ import { TimingInterceptor } from './common/interceptors/timing.interceptor';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Get ConfigService
   const configService = app.get(ConfigService);
 
   const reflector = app.get(Reflector);
@@ -21,18 +20,17 @@ async function bootstrap() {
     new TimingInterceptor(),
   );
 
-  // Necessery for DTOs
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true, //Removes extra fields not in DTO
-      forbidNonWhitelisted: true, //Throws error instead of removing
+      whitelist: true,
+      forbidNonWhitelisted: true,
       transform: true,
     }),
   );
 
   // global prefix
   app.setGlobalPrefix('api/v1');
-  const port = configService.get<number>('PORT') || 3000;
+  const port = configService.get<number>('PORT') ?? 3000;
   await app.listen(port);
 }
-bootstrap();
+void bootstrap();
